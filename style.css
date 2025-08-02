@@ -1,0 +1,568 @@
+/* =============== CSS VARIABLES =============== */
+:root {
+    /* Light Theme */
+    --primary-bg-light: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --secondary-bg-light: rgba(255, 255, 255, 0.1);
+    --glass-bg-light: rgba(255, 255, 255, 0.08);
+    --text-primary-light: #ffffff;
+    --text-secondary-light: rgba(255, 255, 255, 0.8);
+    --canvas-bg-light: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+
+    /* Dark Theme */
+    --primary-bg-dark: linear-gradient(135deg, #0c0c0c 0%, #1a1a1a 100%);
+    --secondary-bg-dark: rgba(255, 255, 255, 0.05);
+    --glass-bg-dark: rgba(255, 255, 255, 0.03);
+    --text-primary-dark: #ffffff;
+    --text-secondary-dark: rgba(255, 255, 255, 0.6);
+    --canvas-bg-dark: linear-gradient(135deg, #ffffff 0%, #ffffff 100%);
+
+    /* Common Colors */
+    --accent-color: #ff6b6b;
+    --accent-hover: #ff5252;
+    --success-color: #4ecdc4;
+    --warning-color: #feca57;
+    --shadow-light: 0 8px 32px rgba(31, 38, 135, 0.37);
+    --shadow-dark: 0 8px 32px rgba(0, 0, 0, 0.6);
+    --border-light: 1px solid rgba(255, 255, 255, 0.18);
+    --border-dark: 1px solid rgba(255, 255, 255, 0.1);
+    --canvas-shadow-light: 0 20px 40px rgba(0, 0, 0, 0.3);
+    --canvas-shadow-dark: 0 20px 40px rgba(0, 0, 0, 0.8);
+}
+
+/* =============== THEME STATES =============== */
+body {
+    --primary-bg: var(--primary-bg-light);
+    --secondary-bg: var(--secondary-bg-light);
+    --glass-bg: var(--glass-bg-light);
+    --text-primary: var(--text-primary-light);
+    --text-secondary: var(--text-secondary-light);
+    --canvas-bg: var(--canvas-bg-light);
+    --shadow: var(--shadow-light);
+    --border: var(--border-light);
+    --canvas-shadow: var(--canvas-shadow-light);
+}
+
+body.dark-theme {
+    --primary-bg: var(--primary-bg-dark);
+    --secondary-bg: var(--secondary-bg-dark);
+    --glass-bg: var(--glass-bg-dark);
+    --text-primary: var(--text-primary-dark);
+    --text-secondary: var(--text-secondary-dark);
+    --canvas-bg: var(--canvas-bg-dark);
+    --shadow: var(--shadow-dark);
+    --border: var(--border-dark);
+    --canvas-shadow: var(--canvas-shadow-dark);
+}
+
+/* =============== BASE STYLES =============== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--primary-bg);
+    min-height: 100vh;
+    padding: 20px;
+    overflow-x: hidden;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+/* =============== ANIMATED BACKGROUND =============== */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)"><animate attributeName="cy" values="20;80;20" dur="3s" repeatCount="indefinite"/></circle><circle cx="40" cy="40" r="1.5" fill="rgba(255,255,255,0.08)"><animate attributeName="cy" values="40;10;40" dur="4s" repeatCount="indefinite"/></circle><circle cx="60" cy="60" r="2.5" fill="rgba(255,255,255,0.06)"><animate attributeName="cy" values="60;30;60" dur="5s" repeatCount="indefinite"/></circle><circle cx="80" cy="30" r="1" fill="rgba(255,255,255,0.1)"><animate attributeName="cy" values="30;70;30" dur="3.5s" repeatCount="indefinite"/></circle></svg>') repeat;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0.5;
+}
+
+body.dark-theme::before {
+    opacity: 0.2;
+}
+
+/* =============== CONTAINER =============== */
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 40px);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* =============== THEME TOGGLE =============== */
+.theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: var(--border);
+    color: var(--text-primary);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 1000;
+    box-shadow: var(--shadow);
+}
+
+.theme-toggle:hover {
+    transform: scale(1.1) rotate(15deg);
+    background: var(--accent-color);
+}
+
+/* =============== HEADING =============== */
+h1 {
+    color: var(--text-primary);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    margin: 0 0 2rem 0;
+    text-align: center;
+    background: linear-gradient(45deg, var(--accent-color), var(--success-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        filter: drop-shadow(0 0 10px rgba(255, 107, 107, 0.3));
+    }
+
+    to {
+        filter: drop-shadow(0 0 20px rgba(255, 107, 107, 0.6));
+    }
+}
+
+/* =============== CANVAS =============== */
+.canvas-container {
+    position: relative;
+    margin-bottom: 2rem;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+canvas {
+    background: var(--canvas-bg);
+    border-radius: 20px;
+    cursor: crosshair;
+    box-shadow: var(--canvas-shadow);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+    width: 100%;
+    height: auto;
+    max-width: 600px;
+    max-height: 600px;
+}
+
+canvas:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+}
+
+/* =============== TOOLBOX =============== */
+.toolbox {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: var(--border);
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 600px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    border-radius: 25px;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+    animation: fadeInUp 0.8s ease-out;
+    animation-delay: 0.2s;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.toolbox:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(31, 38, 135, 0.5);
+}
+
+/* =============== TOOLBOX CONTROLS =============== */
+.size-control {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.color-control {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.color-label {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.toolbox button {
+    background: var(--accent-color);
+    color: var(--text-primary);
+    height: 45px;
+    width: 45px;
+    border: none;
+    border-radius: 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.toolbox button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.6s;
+}
+
+.toolbox button:hover::before {
+    left: 100%;
+}
+
+.toolbox button:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4);
+}
+
+.toolbox button:active {
+    transform: translateY(0) scale(1);
+}
+
+#size {
+    color: var(--text-primary);
+    font-size: 1.2rem;
+    font-weight: 600;
+    min-width: 40px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 0.5rem 1rem;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: transform 0.15s ease;
+}
+
+#color {
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+#color:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.clear-btn {
+    background: linear-gradient(45deg, #ff4757, #ff6b6b) !important;
+}
+
+.clear-btn:hover {
+    background: linear-gradient(45deg, #ff3742, #ff5252) !important;
+}
+
+/* =============== BRUSH PREVIEW =============== */
+.brush-preview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    animation: fadeInUp 0.8s ease-out;
+    animation-delay: 0.4s;
+}
+
+#brush-circle {
+    width: 20px;
+    height: 20px;
+    background: #000000;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    border: 2px solid var(--text-primary);
+}
+
+.brush-preview span {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* =============== WATERMARK =============== */
+.watermark {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border-radius: 25px;
+    border: var(--border);
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.watermark:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateX(-50%) translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+.download-btn {
+    background: linear-gradient(45deg, #4ecdc4, #45b7b8) !important;
+}
+
+.download-btn:hover {
+    background: linear-gradient(45deg, #3db5ac, #3ba99c) !important;
+}
+
+/* =============== ANIMATIONS =============== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =============== RESPONSIVE DESIGN =============== */
+
+/* Tablet and Small Desktop */
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+
+    .container {
+        min-height: calc(100vh - 30px);
+    }
+
+    h1 {
+        font-size: clamp(1.5rem, 6vw, 2.5rem);
+        margin-bottom: 1.5rem;
+    }
+
+    canvas {
+        max-width: 90vw;
+        max-height: 90vw;
+    }
+
+    .toolbox {
+        padding: 1rem;
+        max-width: 90vw;
+        gap: 0.8rem;
+    }
+
+    .toolbox button {
+        height: 40px;
+        width: 40px;
+        font-size: 1rem;
+    }
+
+    #color {
+        width: 40px;
+        height: 40px;
+    }
+
+    #size {
+        font-size: 1rem;
+        padding: 0.4rem 0.8rem;
+    }
+
+    .theme-toggle {
+        width: 45px;
+        height: 45px;
+        top: 15px;
+        right: 15px;
+    }
+}
+
+/* Mobile Phones */
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        min-height: calc(100vh - 20px);
+    }
+
+    h1 {
+        font-size: clamp(1.2rem, 7vw, 2rem);
+        margin-bottom: 1rem;
+    }
+
+    canvas {
+        max-width: 95vw;
+        max-height: 95vw;
+        border-radius: 15px;
+    }
+
+    .toolbox {
+        flex-direction: column;
+        padding: 0.8rem;
+        max-width: 95vw;
+        gap: 1rem;
+        border-radius: 20px;
+    }
+
+    .size-control {
+        order: 1;
+    }
+
+    .color-control {
+        order: 2;
+    }
+
+    .clear-btn {
+        order: 3;
+        margin-left: 0 !important;
+    }
+
+    .toolbox button {
+        height: 35px;
+        width: 35px;
+        font-size: 0.9rem;
+        border-radius: 12px;
+    }
+
+    #color {
+        width: 35px;
+        height: 35px;
+        border-radius: 12px;
+    }
+
+    #size {
+        font-size: 0.9rem;
+        padding: 0.3rem 0.6rem;
+    }
+
+    .theme-toggle {
+        width: 40px;
+        height: 40px;
+        top: 10px;
+        right: 10px;
+        font-size: 1rem;
+    }
+
+    .brush-preview {
+        margin-bottom: 0.5rem;
+    }
+
+    #brush-circle {
+        width: 15px;
+        height: 15px;
+    }
+
+    .brush-preview span {
+        font-size: 0.8rem;
+    }
+
+    .watermark {
+        font-size: 0.8rem;
+        padding: 0.4rem 0.8rem;
+        bottom: 10px;
+    }
+}
+
+/* Very Small Screens */
+@media (max-width: 320px) {
+    canvas {
+        max-width: 98vw;
+        max-height: 98vw;
+    }
+
+    .toolbox {
+        max-width: 98vw;
+        padding: 0.6rem;
+    }
+
+    h1 {
+        font-size: 1.2rem;
+    }
+}
+
+/* Landscape Mobile */
+@media (max-height: 500px) and (orientation: landscape) {
+    .container {
+        padding: 0.5rem 0;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+    }
+
+    canvas {
+        max-height: 60vh;
+    }
+
+    .toolbox {
+        flex-direction: row;
+        padding: 0.5rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .brush-preview {
+        display: none;
+    }
+}
+
+/* High DPI Displays */
+@media (-webkit-min-device-pixel-ratio: 2),
+(min-resolution: 192dpi) {
+    canvas {
+        image-rendering: -webkit-optimize-contrast;
+        image-rendering: crisp-edges;
+    }
+}

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <title>Modern Drawing App</title>
+</head>
+
+<body>
+  <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+    <i class="fas fa-sun" id="theme-icon"></i>
+  </button>
+
+  <div class="container">
+    <h1>Let's Draw!</h1>
+    
+    <div class="canvas-container">
+      <canvas id="canvas" width="600" height="600"></canvas>
+    </div>
+    
+    <div class="toolbox">
+      <div class="size-control">
+        <button id="decrease" aria-label="Decrease brush size">
+          <i class="fa-solid fa-minus"></i>
+        </button>
+        <span id="size">20</span>
+        <button id="increase" aria-label="Increase brush size">
+          <i class="fa-solid fa-plus"></i>
+        </button>
+      </div>
+      
+      <div class="color-control">
+        <input type="color" name="color" id="color" value="#000000" aria-label="Choose color">
+      </div>
+      
+      <button id="clear" class="clear-btn" aria-label="Clear canvas">
+        <i class="fa-solid fa-eraser"></i>
+      </button>
+
+      <button id="download" class="download-btn" aria-label="Download drawing">
+        <i class="fa-solid fa-download"></i>
+    </button>
+    </div>
+
+    <div class="brush-preview">
+      <div id="brush-circle"></div>
+      <span>Brush Preview</span>
+    </div>
+  </div>
+
+    <a href="https://github.com/dapCodes" class="watermark" target="_blank" style="display: inline-flex; align-items: center; text-decoration: none;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16" style="margin-right: 6px;">
+            <path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 005.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.22.48-2.69-1.07-2.69-1.07-.36-.91-.89-1.15-.89-1.15-.73-.5.05-.49.05-.49.81.06 1.24.83 1.24.83.72 1.23 1.89.88 2.35.67.07-.52.28-.88.51-1.08-1.77-.2-3.64-.89-3.64-3.96 0-.88.31-1.6.82-2.16-.08-.2-.36-1.02.08-2.13 0 0 .67-.21 2.2.82a7.66 7.66 0 012-.27c.68 0 1.36.09 2 .27 1.52-1.03 2.2-.82 2.2-.82.44 1.11.16 1.93.08 2.13.51.56.82 1.28.82 2.16 0 3.08-1.87 3.76-3.65 3.96.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0016 8c0-4.42-3.58-8-8-8z"/>
+        </svg>
+        DapCodes on Github
+    </a>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
